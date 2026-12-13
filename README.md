@@ -22,6 +22,8 @@ Las contraseñas son uno de los mecanismos más utilizados para proteger el acce
 - Generar caracteres mediante el módulo **`secrets`** de Python.
 - Mezclar su orden utilizando el algoritmo **Fisher–Yates**, con selección criptográficamente segura.
 - Mostrar la contraseña obtenida en la consola.
+- Repetir la selección de categorías si ninguna fue elegida.
+- Generar varias contraseñas en una misma sesión, hasta que el usuario decida salir.
 
 ## Relación con los contenidos de la asignatura
 
@@ -50,7 +52,7 @@ El programa solicitará la longitud y los tipos de caracteres deseados.
 
 ## Diagramas y material complementario
 
-El repositorio incluye los PDF **`Diagrama_De_Flujo_Principal.pdf`** y **`Diagrama_Flujo_Motor_Generador.pdf`**, que describen el proceso general y el algoritmo de generación, respectivamente. Los enlaces a los videos explicativos de entregas anteriores se encuentran en el archivo **`VIDEOS`**.
+El repositorio incluye un diagrama de arquitectura, un diagrama de casos de uso y los PDF **`Diagrama_De_Flujo_Principal.pdf`** y **`Diagrama_Flujo_Motor_Generador.pdf`**, que describen el proceso general y el algoritmo de generación, respectivamente. El flujograma principal actualizado con los nuevos ciclos está disponible en **`Diagrama_Flujo_Principal_Semana8.drawio`** (editable con diagrams.net). Los enlaces a los videos explicativos de entregas anteriores se encuentran en el archivo **`VIDEOS`**.
 
 ## Reflexión sobre el impacto de la tecnología
 

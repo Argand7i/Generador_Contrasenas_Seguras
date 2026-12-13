@@ -9,7 +9,7 @@ import string
 #               FUNCIONES
 # ======================================
 
-#Vamos a definir dos funciones:
+#Funciones principales del programa:
 #validar_configuración: Se encarga de validar que la longitud de la contraseña esté entre 12 y 64 caracteres. 
 #solicitar_si_no: Validar qué tipo de caracteres desea el usuario incluir en la contraseña.
 #solicitar_longitud: Valida la longitud de la contraseña, antes de continuar con las preguntas.
@@ -121,31 +121,46 @@ def solicitar_si_no(pregunta):
 #           FUNCIÓN PRINCIPAL
 # ======================================
 def main():
-    # Presentar el nombre del programa.
+    # Mostrar el título una sola vez al iniciar el programa.
     print("Generador de contraseñas seguras")
 
-    longitud = solicitar_longitud() # Llamamos a la funcion que valida la longitud de la contraseña. No permite avanzar si no cumple entre 12 a 64 caracteres
+    # Bucle principal: permite generar varias contraseñas sin reiniciar.
+    while True:
 
-    # Recoger los cuatro tipos de caracteres configurables.
-    mayusculas = solicitar_si_no("¿Incluir mayúsculas?") #True o False dependiendo de la respuesta del usuario.
-    minusculas = solicitar_si_no("¿Incluir minúsculas?")
-    numeros = solicitar_si_no("¿Incluir números?")
-    simbolos = solicitar_si_no("¿Incluir símbolos?")
+        # Pedir una longitud válida para esta contraseña.
+        longitud = solicitar_longitud()
 
-    # Delegar al validador la comprobación de las reglas acordadas.
-    valido, mensaje = validar_configuracion(
-        longitud, mayusculas, minusculas, numeros, simbolos
-    )
-    print(mensaje)
+        # Repetir la selección de categorías hasta que sea válida.
+        while True:
+            mayusculas = solicitar_si_no("¿Incluir mayúsculas?")
+            minusculas = solicitar_si_no("¿Incluir minúsculas?")
+            numeros = solicitar_si_no("¿Incluir números?")
+            simbolos = solicitar_si_no("¿Incluir símbolos?")
 
-    # En esta primera etapa no construimos todavía la contraseña.
-    if valido: #If valido == True, iniciamos nuestro motor generador
+            # El validador devuelve un booleano y un mensaje explicativo.
+            valido, mensaje = validar_configuracion(
+                longitud, mayusculas, minusculas, numeros, simbolos
+            )
+            print(mensaje)
 
+            if valido:
+                break  # Salir del bucle de configuración; ya es válida.
+
+            # Si todos los grupos fueron rechazados, repetir las preguntas.
+            print("Vuelve a seleccionar los tipos de caracteres.")
+
+        # Generar la contraseña con la configuración comprobada.
         contrasena = generar_contrasena(
             longitud, mayusculas, minusculas, numeros, simbolos
         )
-
-        # Mostrar la contraseña.
         print("Contraseña generada:", contrasena)
-    
-main()
+
+        # Preguntar si se desea comenzar una nueva generación.
+        if not solicitar_si_no("¿Deseas generar otra contraseña?"):
+            print("¡Gracias por utilizar el generador!")
+            break  # Salir del bucle principal y finalizar el programa.
+
+
+# Ejecutar el programa solo cuando este archivo se inicia directamente.
+if __name__ == "__main__":
+    main()
